@@ -1,0 +1,50 @@
+[
+  {
+    "fields" : [
+      "firstName",
+      "lastName"
+    ],
+    "conditions" : [
+      {
+        "validator" : "CONTAINS_WORD",
+        "values" : [
+          "co",
+          "c/o"
+        ]
+      }
+    ],
+    "apply" : {
+      "action" : "REMOVE_TARGET_AND_AFTER",
+      "targets" : [
+        "co",
+        "c/o"
+      ]
+    }
+  },
+  {
+    "fields" : [
+      "firstName"
+    ],
+    "conditions" : [
+      {
+        "validator" : "CONTAINS_STRING",
+        "values" : [
+          "@"
+        ]
+      },
+      {
+        "validator" : "SUBSCRIBER_IS",
+        "values" : [
+          "AZ DIRECT"
+        ]
+      }
+    ],
+    "apply" : {
+      "action" : "REPLACE_TARGETS",
+      "targets" : [
+        "@"
+      ],
+      "replaceWith" : " "
+    }
+  }
+]
